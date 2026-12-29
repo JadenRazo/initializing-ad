@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 794" width="1600" height="794" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Active Directory home lab</title>
+<desc id="d">One computer runs two VirtualBox machines. DC01 with Windows Server 2022 holds the domain, DNS, the organizational units and a shared folder. The Windows 11 client WSK01 joined the domain and opens the shared folder as drive S. Below are the five finished steps and Group Policy as a later idea.</desc>
+<defs>
+<marker id="m-deploy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10z" fill="#2c7a2c">
+</path>
+</marker>
+<marker id="m-control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10z" fill="#66727f">
+</path>
+</marker>
+<marker id="m-request" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10z" fill="#33475b">
+</path>
+</marker>
+<marker id="m-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10z" fill="#2563b8">
+</path>
+</marker>
+</defs>
+<rect width="1600" height="794" fill="#ffffff">
+</rect>
+<text x="40" y="50" font-size="30" font-weight="700" fill="#1b2430" text-anchor="start">Active Directory home lab</text>
+<text x="40" y="78" font-size="17" font-weight="400" fill="#4a5866" text-anchor="start">Learning lab from October 2025, drawn from the notes and screenshots. The repository is archived and the lab is not a running service.</text>
+<rect x="40" y="112" width="1520" height="424" rx="6" fill="#f6f7f9" stroke="#7d8998" stroke-width="2">
+</rect>
+<svg x="50" y="120" width="26" height="26" viewBox="0 0 24 24" fill="#2F61B4">
+<path d="M0 1.758 5.182 20c.129.455.25.691.421.945.063.092.13.179.202.264.173.204.37.378.59.525.243.163.49.286.763.371.324.1.61.137.99.137h4.327l1.918-6.615h6.798v3.699a.11.11 0 0 1-.109.11h-4.88l-.813 2.806h5.654a2.92 2.92 0 0 0 1.95-.725A2.903 2.903 0 0 0 24 19.285v-6.47H12.28l-1.919 6.614H7.937L3.715 4.564h2.922l1.546 5.444H11.1l-2.343-8.25zm15.496 0-2.4 8.25H24v-5.29a2.962 2.962 0 0 0-1.825-2.741 3.044 3.044 0 0 0-1.129-.22zm2.11 2.806h3.476a.11.11 0 0 1 .11.112V7.2h-4.354z">
+</path>
+</svg>
+<text x="84" y="137" font-size="16" font-weight="700" fill="#3b4754" text-anchor="start">One computer with Oracle VirtualBox</text>
+<text x="84" y="157" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">two virtual machines on a lab network</text>
+<rect x="64" y="184" width="850" height="328" rx="6" fill="#f2f8fd" stroke="#2f6fbd" stroke-width="2">
+</rect>
+<svg x="74" y="192" width="26" height="26" viewBox="0 0 48 48" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000">
+<g id="i2-Icon-Resource/General-Resource/Res_Traditional-server_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M15.437,21.52 L32.064,21.52 L32.064,19.52 L15.437,19.52 L15.437,21.52 Z M15.437,17.196 L32.064,17.196 L32.064,15.196 L15.437,15.196 L15.437,17.196 Z M15.437,12.762 L32.064,12.762 L32.064,10.762 L15.437,10.762 L15.437,12.762 Z M15.437,8.494 L32.064,8.494 L32.064,6.494 L15.437,6.494 L15.437,8.494 Z M13,44.013 L34.499,44.013 L34.499,4 L13,4 L13,44.013 Z M35.032,2 L12.468,2 C11.659,2 11,2.659 11,3.469 L11,44.545 C11,45.355 11.659,46.013 12.468,46.013 L35.032,46.013 C35.841,46.013 36.499,45.355 36.499,44.545 L36.499,3.469 C36.499,2.659 35.841,2 35.032,2 L35.032,2 Z" id="i2-Fill-18" fill="#232F3D">
+</path>
+    </g>
+</svg>
+<text x="108" y="209" font-size="16" font-weight="700" fill="#1d5aa3" text-anchor="start">DC01: domain controller</text>
+<text x="108" y="229" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">Windows Server 2022, 2 processors, 2 GB memory</text>
+<rect x="1150" y="184" width="386" height="328" rx="6" fill="#f0f8f9" stroke="#2f7d8c" stroke-width="2">
+</rect>
+<svg x="1160" y="192" width="26" height="26" viewBox="0 0 128 128" fill="#000">
+<path fill="#0078d4" d="M67.328 67.331h60.669V128H67.328zm-67.325 0h60.669V128H.003zM67.328 0h60.669v60.669H67.328zM.003 0h60.669v60.669H.003z">
+</path>
+</svg>
+<text x="1194" y="209" font-size="16" font-weight="700" fill="#22636f" text-anchor="start">WSK01: client</text>
+<text x="1194" y="229" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">Windows 11 Enterprise, evaluation</text>
+<rect x="40" y="576" width="1520" height="178" rx="6" fill="#f2f8f0" stroke="#3c8a3c" stroke-width="2">
+</rect>
+<text x="56" y="601" font-size="16" font-weight="700" fill="#2c6f2c" text-anchor="start">How it was built</text>
+<path d="M286,678L314,678" fill="none" stroke="#2c7a2c" stroke-width="2.2" marker-end="url(#m-deploy)">
+</path>
+<path d="M536,678L564,678" fill="none" stroke="#2c7a2c" stroke-width="2.2" marker-end="url(#m-deploy)">
+</path>
+<path d="M786,678L814,678" fill="none" stroke="#2c7a2c" stroke-width="2.2" marker-end="url(#m-deploy)">
+</path>
+<path d="M1036,678L1064,678" fill="none" stroke="#2c7a2c" stroke-width="2.2" marker-end="url(#m-deploy)">
+</path>
+<path d="M560,308L418,308" fill="none" stroke="#66727f" stroke-width="2.2" stroke-dasharray="3 4" marker-end="url(#m-control)">
+</path>
+<path d="M1174,308L890,308" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M1174,436L890,436" fill="none" stroke="#2563b8" stroke-width="2.2" marker-end="url(#m-data)">
+</path>
+<rect x="88" y="256" width="330" height="104" rx="6" fill="#ffffff" stroke="#8a97a5" stroke-width="1.6">
+</rect>
+<svg x="100" y="289" width="38" height="38" viewBox="0 0 48 48" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000">
+<g id="i4-Icon-Resource/General-Resource/Res_Folders_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M46,14 L46,43 C46,43.552 45.553,44 45,44 L10,44 C9.447,44 9,43.552 9,43 L9,40.002 L11,40.002 L11,42 L44,42 L44,15 L42.004,15 L42.004,13 L45,13 C45.553,13 46,13.448 46,14 L46,14 Z M4,36 L38.001,36 L38.001,14 L4,14 L4,36 Z M14.586,6 L17.294,8.708 C17.481,8.896 17.735,9.001 18.001,9.001 L38.001,9.001 L38.001,12 L4,12 L4,6 L14.586,6 Z M40.001,8.001 C40.001,7.449 39.554,7.001 39.001,7.001 L18.415,7.001 L15.707,4.293 C15.52,4.105 15.266,4 15,4 L3,4 C2.447,4 2,4.448 2,5 L2,37 C2,37.552 2.447,38 3,38 L39.001,38 C39.554,38 40.001,37.552 40.001,37 L40.001,8.001 Z" id="i4-Fill-1" fill="#232F3D">
+</path>
+    </g>
+</svg>
+<text x="150" y="295" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">Organizational units</text>
+<text x="150" y="316" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">_Users with Sales and IT,</text>
+<text x="150" y="335" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">_Groups and _Computers</text>
+<rect x="560" y="256" width="330" height="104" rx="6" fill="#e8f1fb" stroke="#2f6fbd" stroke-width="2.2">
+</rect>
+<svg x="572" y="289" width="38" height="38" viewBox="0 0 48 48" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000">
+<g id="i5-Icon-Resource/General-Resource/Res_Users_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M28.639,9.286 C28.639,6.371 31.052,4 34.019,4 C36.985,4 39.397,6.371 39.397,9.286 C39.397,12.201 36.985,14.572 34.019,14.572 C31.052,14.572 28.639,12.201 28.639,9.286 L28.639,9.286 Z M40.163,16.334 C39.516,15.932 38.833,15.6 38.128,15.333 C40.098,14.023 41.397,11.802 41.397,9.286 C41.397,5.269 38.087,2 34.019,2 C29.95,2 26.639,5.269 26.639,9.286 C26.639,11.796 27.932,14.014 29.895,15.325 C28.614,15.808 27.41,16.515 26.349,17.425 L27.652,18.943 C29.434,17.414 31.689,16.572 34,16.572 C35.802,16.572 37.569,17.077 39.109,18.033 C41.849,19.735 43.647,22.725 43.953,26 L34,26 L34,28 L45,28 C45.553,28 46,27.553 46,27 C46,22.657 43.764,18.57 40.163,16.334 L40.163,16.334 Z M8.639,9.286 C8.639,6.371 11.052,4 14.019,4 C16.985,4 19.397,6.371 19.397,9.286 C19.397,12.201 16.985,14.572 14.019,14.572 C11.052,14.572 8.639,12.201 8.639,9.286 L8.639,9.286 Z M14,26 L4.046,26 C4.53,20.717 8.81,16.572 14,16.572 C15.802,16.572 17.569,17.077 19.109,18.033 C19.541,18.302 19.958,18.608 20.349,18.943 L21.652,17.426 C21.184,17.024 20.684,16.657 20.163,16.334 C19.516,15.932 18.833,15.6 18.128,15.333 C20.098,14.023 21.397,11.802 21.397,9.286 C21.397,5.269 18.087,2 14.019,2 C9.95,2 6.639,5.269 6.639,9.286 C6.639,11.801 7.937,14.023 9.907,15.332 C5.302,17.071 2,21.638 2,27 C2,27.553 2.448,28 3,28 L14,28 L14,26 Z M14.046,44 C14.53,38.717 18.81,34.572 24,34.572 C25.802,34.572 27.569,35.077 29.109,36.033 C31.849,37.735 33.647,40.725 33.953,44 L14.046,44 Z M18.639,27.286 C18.639,24.371 21.052,22 24.019,22 C26.985,22 29.397,24.371 29.397,27.286 C29.397,30.201 26.985,32.572 24.019,32.572 C21.052,32.572 18.639,30.201 18.639,27.286 L18.639,27.286 Z M30.163,34.334 C29.516,33.932 28.833,33.6 28.128,33.333 C30.098,32.023 31.397,29.802 31.397,27.286 C31.397,23.269 28.087,20 24.019,20 C19.95,20 16.639,23.269 16.639,27.286 C16.639,29.801 17.937,32.023 19.907,33.332 C15.302,35.071 12,39.638 12,45 C12,45.553 12.448,46 13,46 L35,46 C35.553,46 36,45.553 36,45 C36,40.657 33.764,36.57 30.163,34.334 L30.163,34.334 Z" id="i5-Fill-1" fill="#242F3E">
+</path>
+    </g>
+</svg>
+<text x="622" y="285.5" font-size="16.5" font-weight="700" fill="#1d5aa3" text-anchor="start">Active Directory</text>
+<text x="622" y="306.5" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">domain mylab.local in its</text>
+<text x="622" y="325.5" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">own forest, users and</text>
+<text x="622" y="344.5" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">security groups</text>
+<rect x="88" y="384" width="330" height="104" rx="6" fill="#ffffff" stroke="#8a97a5" stroke-width="1.6">
+</rect>
+<svg x="100" y="417" width="38" height="38" viewBox="0 0 48 48" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000">
+<g id="i6-Icon-Resource/General-Resource/Res_Globe_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M37.322,9.762 C35.937,10.442 34.302,11.002 32.486,11.419 C31.664,8.711 30.55,6.477 29.222,4.86 C32.32,5.813 35.091,7.518 37.322,9.762 L37.322,9.762 Z M34.033,22 C33.969,18.854 33.609,15.932 33,13.344 C35.153,12.843 37.088,12.154 38.693,11.305 C41.086,14.281 42.615,17.97 42.924,22 L34.033,22 Z M32.71,33.883 C33.491,30.974 33.958,27.619 34.033,24 L42.974,24 C42.859,28.507 41.226,32.644 38.543,35.894 C36.898,35.047 34.906,34.372 32.71,33.883 L32.71,33.883 Z M32.13,35.796 C33.997,36.201 35.685,36.753 37.117,37.432 C34.744,39.752 31.78,41.458 28.477,42.332 C29.937,40.817 31.185,38.573 32.13,35.796 L32.13,35.796 Z M16.034,35.949 C17.043,38.858 18.385,41.179 19.956,42.662 C16.39,42.003 13.171,40.371 10.565,38.053 C12.033,37.179 13.903,36.466 16.034,35.949 L16.034,35.949 Z M14.078,24 C14.154,27.688 14.639,31.101 15.446,34.047 C12.96,34.664 10.784,35.534 9.105,36.608 C6.051,33.257 4.149,28.851 4.025,24 L14.078,24 Z M15.151,13.164 C14.517,15.795 14.144,18.782 14.078,22 L4.076,22 C4.411,17.628 6.192,13.663 8.944,10.569 C10.578,11.65 12.706,12.531 15.151,13.164 L15.151,13.164 Z M15.673,11.248 C13.6,10.717 11.786,9.998 10.373,9.122 C12.822,6.884 15.833,5.26 19.178,4.499 C17.748,6.103 16.55,8.418 15.673,11.248 L15.673,11.248 Z M16.078,22 C16.143,18.838 16.506,16.016 17.089,13.604 C19.377,14.047 21.87,14.286 24.444,14.286 C26.733,14.286 28.966,14.095 31.051,13.739 C31.616,16.121 31.969,18.895 32.033,22 L16.078,22 Z M30.163,35.434 C28.599,39.881 26.284,42.5 24.055,42.5 C21.845,42.5 19.548,39.926 17.984,35.545 C19.998,35.193 22.181,35 24.444,35 C26.427,35 28.35,35.157 30.163,35.434 L30.163,35.434 Z M24.444,33 C21.98,33 19.593,33.222 17.387,33.629 C16.635,30.909 16.076,27.658 16,24 L32,24 C31.925,27.603 31.49,30.811 30.757,33.506 C28.755,33.181 26.627,33 24.444,33 L24.444,33 Z M24.482,4.05 C26.749,4.362 29.065,7.121 30.528,11.801 C28.612,12.115 26.559,12.286 24.444,12.286 C22.047,12.286 19.736,12.073 17.624,11.68 C19.146,6.899 21.559,4.147 23.887,4.02 C24.087,4.024 24.284,4.04 24.482,4.05 L24.482,4.05 Z M24.636,2.058 C24.443,2.036 24.252,2 24.055,2 C23.992,2 23.931,2.016 23.868,2.019 C23.744,2.017 23.624,2 23.5,2 C11.645,2 2,11.645 2,23.5 C2,35.355 11.645,45 23.5,45 C35.355,45 45,35.355 45,23.5 C45,12.028 35.961,2.654 24.636,2.058 L24.636,2.058 Z" id="i6-Fill-1" fill="#232F3D">
+</path>
+    </g>
+</svg>
+<text x="150" y="423" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">DNS</text>
+<text x="150" y="444" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">a second server role,</text>
+<text x="150" y="463" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">set up with the domain</text>
+<rect x="560" y="384" width="330" height="104" rx="6" fill="#ffffff" stroke="#8a97a5" stroke-width="1.6">
+</rect>
+<svg x="572" y="417" width="38" height="38" viewBox="0 0 48 48" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000">
+<g id="i7-Icon-Resource/General-Resource/Res_Folder_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M4,42 L44,42 L44,16 L4,16 L4,42 Z M16.586,6 L20.294,9.708 C20.481,9.896 20.735,10.001 21.001,10.001 L44,10.001 L44,14 L4,14 L4,6 L16.586,6 Z M46,9.001 C46,8.449 45.553,8.001 45,8.001 L21.415,8.001 L17.707,4.293 C17.52,4.105 17.266,4 17,4 L3,4 C2.447,4 2,4.448 2,5 L2,15 L2,43 C2,43.552 2.447,44 3,44 L45,44 C45.553,44 46,43.552 46,43 L46,15 C46,14.996 45.998,14.993 45.998,14.989 L46,14.989 L46,9.001 Z" id="i7-Fill-1" fill="#232F3D">
+</path>
+    </g>
+</svg>
+<text x="622" y="423" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">Shared folder SalesData</text>
+<text x="622" y="444" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">on the C: drive</text>
+<text x="622" y="463" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">of the server</text>
+<rect x="1174" y="256" width="338" height="104" rx="6" fill="#e8f1fb" stroke="#2f6fbd" stroke-width="2.2">
+</rect>
+<svg x="1186" y="289" width="38" height="38" viewBox="0 0 48 48" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000">
+<g id="i8-Icon-Resource/General-Resource/Res_Client_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M42.299,38.773 L42.299,40.696 C42.299,41.134 41.945,41.49 41.506,41.49 L30.762,41.49 C30.323,41.49 29.968,41.134 29.968,40.696 L29.968,38.773 C29.968,38.335 30.323,37.98 30.762,37.98 L41.506,37.98 C41.945,37.98 42.299,38.335 42.299,38.773 L42.299,38.773 Z M43.797,42.399 C43.797,42.754 43.508,43.044 43.153,43.044 L4.645,43.044 C4.289,43.044 4,42.754 4,42.399 L4,37.011 C4,36.656 4.289,36.367 4.645,36.367 L43.153,36.367 C43.508,36.367 43.797,36.656 43.797,37.011 L43.797,42.399 Z M43.153,34.367 L4.645,34.367 C3.187,34.367 2,35.553 2,37.011 L2,42.399 C2,43.857 3.187,45.044 4.645,45.044 L43.153,45.044 C44.611,45.044 45.797,43.857 45.797,42.399 L45.797,37.011 C45.797,35.553 44.611,34.367 43.153,34.367 L43.153,34.367 Z M7.501,27.21 L40.264,27.21 L40.264,7.502 L7.501,7.502 L7.501,27.21 Z M40.842,5.502 L6.924,5.502 C6.14,5.502 5.501,6.139 5.501,6.923 L5.501,27.788 C5.501,28.572 6.14,29.21 6.924,29.21 L40.842,29.21 C41.626,29.21 42.264,28.572 42.264,27.788 L42.264,6.923 C42.264,6.139 41.626,5.502 40.842,5.502 L40.842,5.502 Z M43.797,30.067 C43.797,30.422 43.508,30.711 43.153,30.711 L4.645,30.711 C4.289,30.711 4,30.422 4,30.067 L4,4.644 C4,4.289 4.289,4 4.645,4 L43.153,4 C43.508,4 43.797,4.289 43.797,4.644 L43.797,30.067 Z M43.153,2 L4.645,2 C3.187,2 2,3.186 2,4.644 L2,30.067 C2,31.525 3.187,32.711 4.645,32.711 L43.153,32.711 C44.611,32.711 45.797,31.525 45.797,30.067 L45.797,4.644 C45.797,3.186 44.611,2 43.153,2 L43.153,2 Z" id="i8-Fill-3" fill="#232F3D">
+</path>
+    </g>
+</svg>
+<text x="1236" y="295" font-size="16.5" font-weight="700" fill="#1d5aa3" text-anchor="start">Domain member</text>
+<text x="1236" y="316" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">the computer belongs to</text>
+<text x="1236" y="335" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">mylab.local</text>
+<rect x="1174" y="384" width="338" height="104" rx="6" fill="#ffffff" stroke="#8a97a5" stroke-width="1.6">
+</rect>
+<svg x="1186" y="417" width="38" height="38" viewBox="0 0 48 48" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000">
+<g id="i9-Icon-Resource/General-Resource/Res_Disk_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M24.014,44.028 C12.979,44.028 4,35.049 4,24.013 C4,12.978 12.979,4 24.014,4 C35.049,4 44.028,12.978 44.028,24.013 C44.028,35.049 35.049,44.028 24.014,44.028 M24.014,2 C11.875,2 2,11.875 2,24.013 C2,36.152 11.875,46.028 24.014,46.028 C36.153,46.028 46.028,36.152 46.028,24.013 C46.028,11.875 36.153,2 24.014,2 M24.014,31.749 C19.748,31.749 16.279,28.279 16.279,24.013 C16.279,19.748 19.748,16.278 24.014,16.278 C28.28,16.278 31.749,19.748 31.749,24.013 C31.749,28.279 28.28,31.749 24.014,31.749 M24.014,14.278 C18.646,14.278 14.279,18.645 14.279,24.013 C14.279,29.382 18.646,33.749 24.014,33.749 C29.382,33.749 33.749,29.382 33.749,24.013 C33.749,18.645 29.382,14.278 24.014,14.278 M24.014,27.503 C22.09,27.503 20.525,25.937 20.525,24.013 C20.525,22.09 22.09,20.524 24.014,20.524 C25.938,20.524 27.503,22.09 27.503,24.013 C27.503,25.937 25.938,27.503 24.014,27.503 M24.014,18.524 C20.988,18.524 18.525,20.987 18.525,24.013 C18.525,27.04 20.988,29.503 24.014,29.503 C27.04,29.503 29.503,27.04 29.503,24.013 C29.503,20.987 27.04,18.524 24.014,18.524" id="i9-Fill-5" fill="#232F3D">
+</path>
+    </g>
+</svg>
+<text x="1236" y="423" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">Drive S:</text>
+<text x="1236" y="444" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">opened the same test file</text>
+<text x="1236" y="463" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">that is on the server</text>
+<rect x="64" y="626" width="222" height="104" rx="6" fill="#e2f2e0" stroke="#2c7a2c" stroke-width="2.2">
+</rect>
+<text x="79" y="665" font-size="16.5" font-weight="700" fill="#22641f" text-anchor="start">1  Two machines</text>
+<text x="79" y="686" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">Windows Server and</text>
+<text x="79" y="705" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">Windows 11 from ISO files</text>
+<rect x="314" y="626" width="222" height="104" rx="6" fill="#e2f2e0" stroke="#2c7a2c" stroke-width="2.2">
+</rect>
+<text x="329" y="665" font-size="16.5" font-weight="700" fill="#22641f" text-anchor="start">2  Domain</text>
+<text x="329" y="686" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">new forest and domain,</text>
+<text x="329" y="705" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">AD DS and DNS roles</text>
+<rect x="564" y="626" width="222" height="104" rx="6" fill="#e2f2e0" stroke="#2c7a2c" stroke-width="2.2">
+</rect>
+<text x="579" y="665" font-size="16.5" font-weight="700" fill="#22641f" text-anchor="start">3  People</text>
+<text x="579" y="686" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">organizational units,</text>
+<text x="579" y="705" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">users and groups</text>
+<rect x="814" y="626" width="222" height="104" rx="6" fill="#e2f2e0" stroke="#2c7a2c" stroke-width="2.2">
+</rect>
+<text x="829" y="665" font-size="16.5" font-weight="700" fill="#22641f" text-anchor="start">4  Join</text>
+<text x="829" y="686" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">the client becomes a</text>
+<text x="829" y="705" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">member of the domain</text>
+<rect x="1064" y="626" width="222" height="104" rx="6" fill="#e2f2e0" stroke="#2c7a2c" stroke-width="2.2">
+</rect>
+<text x="1079" y="665" font-size="16.5" font-weight="700" fill="#22641f" text-anchor="start">5  File test</text>
+<text x="1079" y="686" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">one file opened from</text>
+<text x="1079" y="705" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">both machines</text>
+<rect x="1314" y="626" width="222" height="104" rx="6" fill="#f7f8fa" stroke="#b5bec8" stroke-width="1.6" stroke-dasharray="6 4">
+</rect>
+<text x="1329" y="665" font-size="16.5" font-weight="700" fill="#3b4754" text-anchor="start">6  Group Policy</text>
+<text x="1329" y="686" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">a later idea, not</text>
+<text x="1329" y="705" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">part of the lab</text>
+<g>
+<rect x="445.5" y="300.0" width="87.1" height="18.0" fill="#f2f8fd">
+</rect>
+<text x="489" y="313" font-size="14.5" font-weight="700" fill="#66727f" text-anchor="middle">sorted into</text>
+</g>
+<g>
+<rect x="974.4" y="300.0" width="115.1" height="18.0" fill="#f6f7f9">
+</rect>
+<text x="1032" y="313" font-size="14.5" font-weight="700" fill="#33475b" text-anchor="middle">domain sign-in</text>
+</g>
+<g>
+<rect x="987.3" y="428.0" width="89.4" height="18.0" fill="#f6f7f9">
+</rect>
+<text x="1032" y="441" font-size="14.5" font-weight="700" fill="#2563b8" text-anchor="middle">file sharing</text>
+</g>
+</svg>
